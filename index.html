@@ -60,9 +60,10 @@ canvas{flex:none;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.28);background:#f
 .cth{display:flex;gap:4px;padding:4px 8px;overflow-x:auto}.cth img{width:46px;height:46px;object-fit:cover;border-radius:5px;border:2px solid var(--bd);cursor:pointer;flex:none}.cth img:hover{border-color:var(--ac)}
 .langs{display:flex;gap:6px}
 .agrid{display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin-top:4px}.agrid button{padding:6px 0;font-size:16px;line-height:1}.agrid button.on{background:var(--ac);border-color:var(--ac);color:#fff}
-#intro{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:flex;align-items:center;justify-content:center;padding:12px}
+#intro,#exitdlg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:flex;align-items:center;justify-content:center;padding:12px}
 .introbox{background:var(--pn);color:var(--tx);border-radius:12px;max-width:580px;width:100%;max-height:92vh;overflow:auto;padding:18px}
 .introbox h2{font-size:17px;text-transform:none;letter-spacing:0;color:var(--tx);margin:0 0 6px}.introbox ul{padding-left:18px;margin:8px 0}.introbox li{margin:7px 0}
+.rec{background:#c62828!important;color:#fff!important;border-color:#c62828!important}
 </style>
 </head>
 <body>
@@ -72,8 +73,8 @@ canvas{flex:none;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.28);background:#f
   <span class="langs"><button id="lgVi" class="flag on" title="Tiếng Việt"><svg viewBox="0 0 30 20" width="26" height="17"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ff0" points="15,4 16.76,9.17 22.2,9.2 17.84,12.4 19.5,17.6 15,14.4 10.5,17.6 12.16,12.4 7.8,9.2 13.24,9.17"/></svg></button><button id="lgEn" class="flag" title="English"><svg viewBox="0 0 60 30" width="28" height="14"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button></span>
   <button id="helpBtn" title="Giới thiệu chức năng">?</button>
   <button id="viewBtn">👁 Xem</button>
-  <button id="exp1" class="pri">Tải trang này (PNG)</button>
-  <button id="expAll">Tải tất cả các trang</button>
+  <button id="exp1" class="pri" title="Tải trang này (PNG)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:-3px"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg></button>
+  <button id="expAll" title="Tải tất cả các trang"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:-3px"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg> <b>All</b></button>
 </header>
 <main>
 <aside>
@@ -107,6 +108,9 @@ canvas{flex:none;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.28);background:#f
       <p class="hint" style="text-align:left">Mặc định file kèm ảnh đã nén nên mở lại là có ảnh ngay (file nặng hơn). Bỏ chọn nếu muốn file rất nhẹ: khi mở lại bạn phải chọn lại các ảnh gốc, app tự ghép theo tên file.</p>
     </div>
     <div class="tab" id="t3" hidden>
+      <div class="row"><label><input id="dyn" type="checkbox"> Khung động (kéo góc để nghiêng khe)</label></div>
+      <p class="hint" style="text-align:left;margin-bottom:8px">Khi bật: chọn 1 khung rồi kéo các chấm tím ở góc để đổi hình dạng, các góc khác giữ nguyên, các khung kề bên tự co giãn để giữ đúng khoảng cách. Khi tắt: các khe luôn thẳng như cũ.</p>
+      <div class="row"><button id="straight">Làm thẳng các khe</button></div>
       <div class="row"><button id="splC">Chia 2 cột ▯|▯</button><button id="splR">Chia 2 hàng ▭/▭</button></div>
       <div class="row"><button id="par">Chọn vùng cha ⬆</button><button id="eq">Chia đều</button><button id="pdel">Xoá khung</button></div>
       <hr><h2>Bố cục mẫu</h2>
@@ -133,9 +137,11 @@ canvas{flex:none;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.28);background:#f
       <p id="nosel2" class="hint" style="text-align:left">Bấm vào một bóng thoại trên trang để chỉnh.</p>
       <div id="op" hidden>
       <label class="fld">Nội dung<textarea id="tx"></textarea></label>
+      <div class="row" style="margin-top:-4px"><button id="mic" title="Nhập lời thoại bằng giọng nói">🎤 Nhập giọng nói</button></div>
       <label class="fld">Kiểu<select id="os"></select></label>
       <label class="fld">Vị trí khung thoại<select id="oin"><option value="0">Đè lên cả trang (có thể tràn ra ngoài khung)</option><option value="1">Nằm trong 1 khung hình (cắt theo khung, đi theo khung)</option></select></label>
       <div class="fld">Bám góc / cạnh<div id="agrid" class="agrid"></div><button id="anoff" style="margin-top:6px">Bỏ bám</button>
+        <label class="fld" style="margin-top:8px">Kiểu bám<select id="oam"><option value="bleed">Tràn vào góc (cắt theo khung, như truyện tranh)</option><option value="flush">Sát lề (nằm gọn trong)</option></select></label>
         <p class="hint" style="text-align:left;margin-top:4px">Bám vào góc hoặc cạnh của khung (nếu bóng nằm trong khung) hoặc của trang. Kéo bóng đi chỗ khác để bỏ bám.</p></div>
       <label class="fld">Font chữ<select id="off"></select></label>
       <label class="fld">Cỡ chữ<input id="fs" type="range" min="14" max="200" value="36"></label>
@@ -175,6 +181,7 @@ canvas{flex:none;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.28);background:#f
   <ul>
    <li><b>Ảnh.</b> Tải nhiều ảnh cùng lúc, chọn một khung rồi bấm ảnh hoặc kéo thả vào khung. Bấm × để bỏ từng ảnh.</li>
    <li><b>Khung.</b> Chia cột/hàng để tạo bố cục, kéo khe giữa các khung để đổi kích thước (tự bắt thẳng hàng). Bấm chuột phải (nhấn giữ trên điện thoại) vào khung để chọn ảnh, thêm khung, ẩn viền.</li>
+   <li><b>Khung động.</b> Bật ô "Khung động" trong tab Khung để kéo góc của một khung, làm nghiêng các khe giữa khung mà vẫn giữ đúng khoảng cách.</li>
    <li><b>Chữ.</b> 19 kiểu khung thoại và chữ hiệu ứng, đổi font, màu chữ, màu nền; bám vào góc hoặc cạnh trang/khung; đặt trong một khung hình hoặc đè lên cả trang.</li>
    <li><b>Trang.</b> Chỉnh lề, cách khung ngang/dọc, viền, số trang. Các thông số này được nhớ cho lần mở sau.</li>
    <li><b>Bản quyền.</b> Thêm chữ hoặc logo đè lên mọi trang khi xuất ảnh.</li>
@@ -182,11 +189,17 @@ canvas{flex:none;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.28);background:#f
    <li><b>Lưu tạm.</b> Lưu file .tcmg (kèm ảnh nén) để mở lại chỉnh sửa tiếp.</li>
    <li><b>Zoom.</b> Dùng thanh zoom hoặc lăn chuột giữa để zoom trang. Giữ Shift + lăn chuột để phóng ảnh trong khung.</li>
    <li><b>Điện thoại.</b> Chụm 2 ngón trên một khung để phóng ảnh trong khung, chụm ở ngoài khung để zoom cả trang, kéo 1 ngón ở vùng trống để di chuyển trang.</li>
-   <li><b>Xuất.</b> Tải từng trang hoặc tất cả các trang thành ảnh PNG.</li>
+   <li><b>Giọng nói.</b> Bấm nút 🎤 trong tab Chữ để đọc lời thoại thay vì gõ.</li>
+   <li><b>Xuất.</b> Bấm biểu tượng lưu để tải trang hiện tại, biểu tượng lưu All để tải tất cả các trang thành ảnh PNG.</li>
   </ul>
   <div class="row"><label><input id="introNo" type="checkbox"> Không hiện lại lần sau</label></div>
   <button id="introOk" class="pri">Bắt đầu</button>
  </div></div>
+<div id="exitdlg" hidden><div class="introbox" style="max-width:420px">
+  <h2>Thoát ứng dụng?</h2>
+  <p>Bạn đang sửa trang truyện chưa lưu. Có muốn lưu tạm trước khi thoát không?</p>
+  <div class="row"><button id="exSave" class="pri">Lưu tạm rồi thoát</button><button id="exNo">Thoát, không lưu</button><button id="exStay">Ở lại</button></div>
+</div></div>
 <div id="viewer" hidden><img id="vimg" alt=""><div id="vhint">Chạm hoặc vuốt để thoát</div></div>
 <div id="ctx" hidden></div>
 <input id="fi2" type="file" accept="image/*" hidden>
@@ -194,7 +207,7 @@ canvas{flex:none;margin:auto;box-shadow:0 2px 14px rgba(0,0,0,.28);background:#f
 const F='"Patrick Hand","Comic Sans MS","Segoe Print",cursive';
 const $=id=>document.getElementById(id);
 const SIZES={a4:['A4 dọc (1240×1754)',1240,1754],mg:['Truyện tranh (1200×1800)',1200,1800],sq:['Vuông (1500×1500)',1500,1500],ls:['A4 ngang (1754×1240)',1754,1240]};
-const S={W:1200,H:1800,mg:50,gh:30,gv:18,bw:3,num:false,numAl:'center',lang:'vi',pages:[],cur:0,lib:[],sel:null};
+const S={W:1200,H:1800,mg:50,gh:30,gv:18,bw:3,num:false,numAl:'center',lang:'vi',dyn:false,pages:[],cur:0,lib:[],sel:null};
 const PG_KEYS=['W','H','mg','gh','gv','bw','num','numAl'];
 function pgSave(){try{const o={};PG_KEYS.forEach(k=>o[k]=S[k]);localStorage.setItem('cm_pg',JSON.stringify(o))}catch(_){}}
 try{const o=JSON.parse(localStorage.getItem('cm_pg')||'{}');PG_KEYS.forEach(k=>{if(o[k]!==undefined&&typeof o[k]==typeof S[k])S[k]=o[k]})}catch(_){}
@@ -226,19 +239,48 @@ function fromRows(rows){return fold(rows.map(r=>({w:r[0],n:fold(r[1].map(w=>({w,
 function leavesOf(n,o=[]){if(n.d){leavesOf(n.a,o);leavesOf(n.b,o)}else o.push(n);return o}
 function parentOf(root,n){if(!root.d)return null;if(root.a===n||root.b===n)return root;return parentOf(root.a,n)||parentOf(root.b,n)}
 function replaceNode(p,old,nw){const par=parentOf(p.root,old);if(!par)p.root=nw;else if(par.a===old)par.a=nw;else par.b=nw}
-function layout(p){const m=S.mg;p._L=[];p._D=[];lay(p,p.root,{x:m,y:m,w:Math.max(60,S.W-2*m),h:Math.max(60,S.H-2*m)});
+function layout(p){const m=S.mg;p._L=[];p._D=[];{const w=Math.max(60,S.W-2*m),h=Math.max(60,S.H-2*m);lay(p,p.root,{tl:[m,m],tr:[m+w,m],br:[m+w,m+h],bl:[m,m+h]},[null,null,null,null],0)}
  p.objs.forEach(o=>{if(!o.pn)return;const L=p._L.find(q=>q.id==o.pn);if(!L){o.pn=null;return}
   if(o._lx!=null){const dx=L._r.x-o._lx,dy=L._r.y-o._ly;if(dx||dy){o.x+=dx;o.y+=dy;o.tx+=dx;o.ty+=dy}}o._lx=L._r.x;o._ly=L._r.y});
- p.objs.forEach(o=>{if(!o.an)return;const L=o.pn&&p._L.find(q=>q.id==o.pn),R=L?L._r:{x:S.mg,y:S.mg,w:S.W-2*S.mg,h:S.H-2*S.mg},pd=10,a=o.an;
-  const x=a[0]=='l'?R.x+pd:a[0]=='r'?R.x+R.w-o.w-pd:R.x+(R.w-o.w)/2,y=a[1]=='t'?R.y+pd:a[1]=='b'?R.y+R.h-o.h-pd:R.y+(R.h-o.h)/2,dx=x-o.x,dy=y-o.y;
+ p.objs.forEach(o=>{if(!o.an)return;const L=o.pn&&p._L.find(q=>q.id==o.pn),R=L?L._r:{x:S.mg,y:S.mg,w:S.W-2*S.mg,h:S.H-2*S.mg},pd=(L&&S.bw>0&&!L.nb?S.bw/2:0)+1.75,a=o.an;
+  const bl=isBleed(o),kx=bl?o.w*.22:0,ky=bl?o.h*.22:0;
+  const x=a[0]=='l'?R.x+pd-kx:a[0]=='r'?R.x+R.w-o.w-pd+kx:R.x+(R.w-o.w)/2,y=a[1]=='t'?R.y+pd-ky:a[1]=='b'?R.y+R.h-o.h-pd+ky:R.y+(R.h-o.h)/2,dx=x-o.x,dy=y-o.y;
   if(dx||dy){o.x=x;o.y=y;o.tx+=dx;o.ty+=dy}if(L){o._lx=L._r.x;o._ly=L._r.y}})}
-function lay(p,n,R){n._r=R;if(!n.d){p._L.push(n);return}const g=n.d=='col'?S.gv:S.gh;
- if(n.d=='col'){const wa=Math.max(0,(R.w-g)*n.r);p._D.push({n,x:R.x+wa,y:R.y,w:g,h:R.h});lay(p,n.a,{x:R.x,y:R.y,w:wa,h:R.h});lay(p,n.b,{x:R.x+wa+g,y:R.y,w:Math.max(0,R.w-wa-g),h:R.h})}
- else{const ha=Math.max(0,(R.h-g)*n.r);p._D.push({n,x:R.x,y:R.y+ha,w:R.w,h:g});lay(p,n.a,{x:R.x,y:R.y,w:R.w,h:ha});lay(p,n.b,{x:R.x,y:R.y+ha+g,w:R.w,h:Math.max(0,R.h-ha-g)})}}
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const dst=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function lineInt(p1,p2,p3,p4){const d=(p2[0]-p1[0])*(p4[1]-p3[1])-(p2[1]-p1[1])*(p4[0]-p3[0]);if(Math.abs(d)<1e-9)return p1;const t=((p3[0]-p1[0])*(p4[1]-p3[1])-(p3[1]-p1[1])*(p4[0]-p3[0]))/d;return[p1[0]+t*(p2[0]-p1[0]),p1[1]+t*(p2[1]-p1[1])]}
+function shiftLine(P,B,s){const dx=B[0]-P[0],dy=B[1]-P[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*s,ny=dx/l*s;return[[P[0]+nx,P[1]+ny],[B[0]+nx,B[1]+ny]]}
+const bboxQ=Q=>{const xs=[Q.tl[0],Q.tr[0],Q.br[0],Q.bl[0]],ys=[Q.tl[1],Q.tr[1],Q.br[1],Q.bl[1]],x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}};
+const ctrF=(len,g,r)=>len>g?((len-g)*r+g/2)/len:.5;
+const polyPath=(c,Q)=>{c.moveTo(Q.tl[0],Q.tl[1]);c.lineTo(Q.tr[0],Q.tr[1]);c.lineTo(Q.br[0],Q.br[1]);c.lineTo(Q.bl[0],Q.bl[1]);c.closePath()};
+function inQ(Q,x,y){const P=[Q.tl,Q.tr,Q.br,Q.bl];let pos=0,neg=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(c>0)pos++;else if(c<0)neg++}return !(pos&&neg)}
+function lay(p,n,Q,T,dp){n._q=Q;n._T=T;n._dp=dp;n._r=bboxQ(Q);
+ if(!n.d){p._L.push(n);return}
+ const col=n.d=='col',g=col?S.gv:S.gh,r2=n.r2==null?n.r:n.r2;let P,B;
+ if(col){P=lerp(Q.tl,Q.tr,ctrF(dst(Q.tl,Q.tr),g,n.r));B=lerp(Q.bl,Q.br,ctrF(dst(Q.bl,Q.br),g,r2))}
+ else{P=lerp(Q.tl,Q.bl,ctrF(dst(Q.tl,Q.bl),g,n.r));B=lerp(Q.tr,Q.br,ctrF(dst(Q.tr,Q.br),g,r2))}
+ const sA=col?g/2:-g/2,[a1,a2]=shiftLine(P,B,sA),[b1,b2]=shiftLine(P,B,-sA);
+ n._ep=[P,B];p._D.push({n,a:P,b:B,g});
+ if(col){const tA=lineInt(Q.tl,Q.tr,a1,a2),bA=lineInt(Q.bl,Q.br,a1,a2),tB=lineInt(Q.tl,Q.tr,b1,b2),bB=lineInt(Q.bl,Q.br,b1,b2);
+  lay(p,n.a,{tl:Q.tl,tr:tA,br:bA,bl:Q.bl},[T[0],n,T[2],T[3]],dp+1);lay(p,n.b,{tl:tB,tr:Q.tr,br:Q.br,bl:bB},[T[0],T[1],T[2],n],dp+1)}
+ else{const lA=lineInt(Q.tl,Q.bl,a1,a2),rA=lineInt(Q.tr,Q.br,a1,a2),lB=lineInt(Q.tl,Q.bl,b1,b2),rB=lineInt(Q.tr,Q.br,b1,b2);
+  lay(p,n.a,{tl:Q.tl,tr:Q.tr,br:rA,bl:lA},[T[0],T[1],n,T[3]],dp+1);lay(p,n.b,{tl:lB,tr:rB,br:Q.br,bl:Q.bl},[n,T[1],T[2],T[3]],dp+1)}}
+function cornerCtl(L,ci){const T=L._T,h=(ci==0||ci==1)?T[0]:T[2],v=(ci==1||ci==2)?T[1]:T[3];if(!h&&!v)return null;
+ const N=h&&v?(h._dp>=v._dp?h:v):(h||v);return{N,end:N.d=='row'?((ci==0||ci==3)?0:1):((ci==0||ci==1)?0:1)}}
+function endSeg(N,end){const Q=N._q;return N.d=='col'?(end?[Q.bl,Q.br]:[Q.tl,Q.tr]):(end?[Q.tr,Q.br]:[Q.tl,Q.bl])}
+function setEnd(N,end,pt,nosnap){const [A,B]=endSeg(N,end),g=N.d=='col'?S.gv:S.gh,W=dst(A,B);if(W<=g+1)return;
+ const dx=B[0]-A[0],dy=B[1]-A[1],t=((pt[0]-A[0])*dx+(pt[1]-A[1])*dy)/(W*W);let r=clamp((t*W-g/2)/(W-g),.05,.95);if(N.r2==null)N.r2=N.r;
+ const other=end?N.r:N.r2;if(!nosnap&&Math.abs(r-other)*W<10)r=other;if(end)N.r2=r;else N.r=r}
+function subNodes(N){const o=[];(function c(n){if(n.d){o.push(n);c(n.a);c(n.b)}})(N.a);(function c(n){if(n.d){o.push(n);c(n.a);c(n.b)}})(N.b);return o}
+function cornerStart(L,ci){const c=cornerCtl(L,ci);if(!c)return null;return{m:'corner',N:c.N,end:c.end,snap:subNodes(c.N).map(M=>({M,r:M.r,r2:M.r2,P:M._ep[0].slice(),B:M._ep[1].slice()}))}}
+function cornerMove(d,pt){const p=cur();d.snap.forEach(s=>{s.M.r=s.r;s.M.r2=s.r2});setEnd(d.N,d.end,pt);layout(p);const ch=new Set([d.N]);
+ d.snap.forEach(s=>{const M=s.M;let hit=false;[0,1].forEach(e=>{const tag=M.d=='col'?(e?M._T[2]:M._T[0]):(e?M._T[1]:M._T[3]);
+  if(tag&&ch.has(tag)){setEnd(M,e,e?s.B:s.P,true);hit=true;layout(p)}});if(hit)ch.add(M)})}
+function edgeLen(N){const Q=N._q;return N.d=='col'?(dst(Q.tl,Q.tr)+dst(Q.bl,Q.br))/2:(dst(Q.tl,Q.bl)+dst(Q.tr,Q.br))/2}
 function clampPan(pn,r){const I=S.lib[pn.img];if(!I||!I.img)return;const s=Math.max(r.w/I.img.width,r.h/I.img.height)*pn.z,mx=Math.max(0,(I.img.width*s-r.w)/2),my=Math.max(0,(I.img.height*s-r.h)/2);pn.ox=clamp(pn.ox,-mx,mx);pn.oy=clamp(pn.oy,-my,my)}
 
-const ser=n=>n.d?{d:n.d,r:n.r,a:ser(n.a),b:ser(n.b)}:{};
-const build=t=>t.d?{d:t.d,r:t.r,a:build(t.a),b:build(t.b)}:leaf();
+const ser=n=>n.d?{d:n.d,r:n.r,r2:n.r2,a:ser(n.a),b:ser(n.b)}:{};
+const build=t=>t.d?{d:t.d,r:t.r,r2:t.r2,a:build(t.a),b:build(t.b)}:leaf();
 const grid=(r,c)=>ser(fromRows(Array.from({length:r},()=>[1,Array(c).fill(1)])));
 const BUILTIN=[['1x1',grid(1,1)],['1x2',grid(2,1)],['2x3',grid(3,2)],['2x4',grid(4,2)]].map(([n,t])=>({n,t}));
 S.custom=[];try{S.custom=JSON.parse(localStorage.getItem('cm_presets')||'[]')}catch(_){}
@@ -257,7 +299,10 @@ const isSfx=st=>st.startsWith('sfx');
 const BSIZE={speech:[380,210],rect:[400,200],whisper:[380,210],wavy:[380,210],shout:[440,280],burst:[460,300],think:[380,210],cloud:[400,230],dark:[380,210],box:[520,120],round:[520,120],text:[460,90],sfx:[460,140],sfx2:[460,140],sfx3:[460,140],sfx4:[460,140],sfx5:[460,140],sfx6:[460,170],sfx7:[460,140]};
 const SFXD={sfx:['#e5472f','#111111'],sfx2:['#ffd23f','#8a1c10'],sfx3:['#ffe14a','#d62828'],sfx4:['#ffffff','#00e5ff'],sfx5:['#e5472f','#ffffff'],sfx6:['#ffffff','#111111'],sfx7:['#e5472f','#111111']};
 const defBg=st=>(st=='box'||st=='round')?'#fff3b0':st=='dark'?'#1c1c1c':'#ffffff';
-function rr(c,x,y,w,h,r){c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function rr(c,x,y,w,h,r){const [a,b,d,e]=Array.isArray(r)?r:[r,r,r,r];c.moveTo(x+a,y);c.arcTo(x+w,y,x+w,y+h,b);c.arcTo(x+w,y+h,x,y+h,d);c.arcTo(x,y+h,x,y,e);c.arcTo(x,y,x+w,y,a);c.closePath()}
+const OVAL=['speech','whisper','wavy','shout','burst','think','cloud','dark'];
+const isBleed=o=>!!o.an&&(o.am||(OVAL.includes(o.st)?'bleed':'flush'))=='bleed';
+function rad(o,st){const r=st=='box'?0:Math.min(28,o.w/4,o.h/4),q=[r,r,r,r],a=o.an;if(a=='lt')q[0]=0;else if(a=='rt')q[1]=0;else if(a=='rb')q[2]=0;else if(a=='lb')q[3]=0;return q}
 function sfxDraw(c,o,cx,cy){
  const st=o.st,fs=o.fs,col=o.col||SFXD[st][0],oc=o.oc||SFXD[st][1];
  c.font='bold '+fs+'px '+fontStack(o.ff);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.setLineDash([]);
@@ -281,7 +326,7 @@ function drawObj(c,o){
  const P=(t,k=1)=>[cx+Math.cos(t)*rx*k,cy+Math.sin(t)*ry*k];
  if(st!='text'&&!isSfx(st)){
   c.beginPath();
-  if(st=='rect'||st=='box'||st=='round')rr(c,o.x,o.y,o.w,o.h,st=='box'?0.01:Math.min(28,o.w/4,o.h/4));
+  if(st=='rect'||st=='box'||st=='round')rr(c,o.x,o.y,o.w,o.h,rad(o,st));
   else if(st=='shout'||st=='burst'){const n=st=='shout'?14:24;for(let i=0;i<n*2;i++){const a=i*Math.PI/n,k=st=='shout'?(i%2?.78:1.1):(i%2?.6:1.1+((i*37)%7)/70),q=P(a,k);c.lineTo(q[0],q[1])}c.closePath()}
   else if(st=='wavy'){for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,q=P(a,1+.04*Math.sin(a*14));c.lineTo(q[0],q[1])}c.closePath()}
   else if(st=='cloud'){const n=14,s0=P(0,.9);c.moveTo(s0[0],s0[1]);for(let i=0;i<n;i++){const m=P((i+.5)/n*Math.PI*2,1.1),e=P((i+1)/n*Math.PI*2,.9);c.quadraticCurveTo(m[0],m[1],e[0],e[1])}c.closePath()}
@@ -315,22 +360,24 @@ function drawObj(c,o){
 function draw(c,ex){
  const p=cur();layout(p);c.fillStyle='#fff';c.fillRect(0,0,S.W,S.H);
  p._L.forEach((pn,i)=>{const r=pn._r,im=S.lib[pn.img];
-  c.save();c.beginPath();c.rect(r.x,r.y,r.w,r.h);c.clip();c.fillStyle='#ffffff';c.fillRect(r.x,r.y,r.w,r.h);
+  c.save();c.beginPath();polyPath(c,pn._q);c.clip();c.fillStyle='#ffffff';c.fillRect(r.x,r.y,r.w,r.h);
   if(im&&im.img){clampPan(pn,r);const I=im.img,s=Math.max(r.w/I.width,r.h/I.height)*pn.z,w=I.width*s,h=I.height*s;c.drawImage(I,r.x+(r.w-w)/2+pn.ox,r.y+(r.h-h)/2+pn.oy,w,h)}
   else if(!ex){c.fillStyle='#999';c.font='30px '+F;c.textAlign='center';c.textBaseline='middle';c.fillText(T('Khung')+' '+(i+1),r.x+r.w/2,r.y+r.h/2)}
-  c.restore();if(S.bw>0&&!pn.nb){c.lineWidth=S.bw;c.strokeStyle='#111';c.lineJoin='miter';c.strokeRect(r.x,r.y,r.w,r.h)}});
+  c.restore();if(S.bw>0&&!pn.nb){c.lineWidth=S.bw;c.strokeStyle='#111';c.lineJoin='miter';c.beginPath();polyPath(c,pn._q);c.stroke()}});
  p.objs.forEach(o=>{const L=o.pn&&p._L.find(q=>q.id==o.pn);
-  if(L){const r=L._r,h=(S.bw>0&&!L.nb)?S.bw/2:0;c.save();c.beginPath();c.rect(r.x+h,r.y+h,r.w-2*h,r.h-2*h);c.clip();drawObj(c,o);c.restore()}else drawObj(c,o)});
+  if(L){c.save();c.beginPath();polyPath(c,L._q);c.clip();drawObj(c,o);c.restore();if(S.bw>0&&!L.nb){c.lineWidth=S.bw;c.strokeStyle='#111';c.lineJoin='miter';c.beginPath();polyPath(c,L._q);c.stroke()}}
+  else if(isBleed(o)){c.save();c.beginPath();c.rect(S.mg,S.mg,S.W-2*S.mg,S.H-2*S.mg);c.clip();drawObj(c,o);c.restore()}else drawObj(c,o)});
  if(S.num){c.fillStyle='#111';c.font='italic bold 30px '+F;c.textAlign=S.numAl;c.textBaseline='alphabetic';c.fillText(p.num?p.num:String(S.cur+1),S.numAl=='left'?Math.max(14,S.mg):S.numAl=='right'?S.W-Math.max(14,S.mg):S.W/2,S.H-Math.max(8,S.mg/3))}
  wmDraw(c);
 }
 function render(){
  draw(ctx,false);ensureFonts();const s=S.sel,p=cur();
- if(drag&&drag.m=='div'){const n=drag.n,col=n.d=='col',D=p._D.find(q=>q.n===n);ctx.save();ctx.fillStyle='rgba(30,136,229,.45)';if(D)ctx.fillRect(D.x,D.y,D.w||6,D.h||6);
+ if(drag&&drag.m=='div'){const n=drag.n,col=n.d=='col',D=p._D.find(q=>q.n===n);ctx.save();if(D){ctx.strokeStyle='rgba(30,136,229,.45)';ctx.lineWidth=Math.max(6,D.g);ctx.beginPath();ctx.moveTo(D.a[0],D.a[1]);ctx.lineTo(D.b[0],D.b[1]);ctx.stroke()}
   if(drag.snap!=null){ctx.strokeStyle='#00bcd4';ctx.lineWidth=3;ctx.setLineDash([16,10]);ctx.beginPath();if(col){ctx.moveTo(drag.snap,0);ctx.lineTo(drag.snap,S.H)}else{ctx.moveTo(0,drag.snap);ctx.lineTo(S.W,drag.snap)}ctx.stroke()}ctx.restore()}
  if(!s)return;
  ctx.save();ctx.lineWidth=5;ctx.setLineDash([14,8]);
- if(s.t=='p'){const r=s.n._r;if(r){ctx.strokeStyle=s.n.d?'#1e88e5':'#ff8a00';ctx.strokeRect(r.x+3,r.y+3,r.w-6,r.h-6)}
+ if(s.t=='p'){const r=s.n._r;if(r){ctx.strokeStyle=s.n.d?'#1e88e5':'#ff8a00';ctx.beginPath();polyPath(ctx,s.n._q);ctx.stroke()}
+  if(S.dyn&&!s.n.d){ctx.setLineDash([]);[s.n._q.tl,s.n._q.tr,s.n._q.br,s.n._q.bl].forEach((pt0,ci)=>{if(!cornerCtl(s.n,ci))return;ctx.fillStyle='#8e24aa';ctx.beginPath();ctx.arc(pt0[0],pt0[1],14,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()})}
   const W=$('pw'),H=$('ph');if(r&&document.activeElement!==W)W.value=Math.round(r.w);if(r&&document.activeElement!==H)H.value=Math.round(r.h)}
  else{const o=p.objs[s.i];ctx.strokeStyle='#ff8a00';ctx.strokeRect(o.x-4,o.y-4,o.w+8,o.h+8);ctx.setLineDash([]);
   if(TAILED.includes(o.st)){ctx.fillStyle='#e5472f';ctx.beginPath();ctx.arc(o.tx,o.ty,13,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()}
@@ -339,10 +386,11 @@ function render(){
 }
 function ptc(cx,cy){const r=cv.getBoundingClientRect(),k=S.W/r.width;return[(cx-r.left)*k,(cy-r.top)*k,k]}
 function pt(e){return ptc(e.clientX,e.clientY)}
-function leafAt(x,y){return cur()._L.find(n=>{const r=n._r;return x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h})}
-function divAt(x,y,k){const tol=12*k;let best=null,bd=1e9;cur()._D.forEach(d=>{const col=d.n.d=='col',cx=d.x+d.w/2,cy=d.y+d.h/2,
-  inx=col?Math.abs(x-cx)<=d.w/2+tol&&y>=d.y&&y<=d.y+d.h:x>=d.x&&x<=d.x+d.w&&Math.abs(y-cy)<=d.h/2+tol,dd=col?Math.abs(x-cx):Math.abs(y-cy);
-  if(inx&&dd<bd){bd=dd;best=d}});return best}
+function leafAt(x,y){return cur()._L.find(n=>inQ(n._q,x,y))}
+function segDist(x,y,A,B){const dx=B[0]-A[0],dy=B[1]-A[1],l2=dx*dx+dy*dy||1,t=clamp(((x-A[0])*dx+(y-A[1])*dy)/l2,0,1);return Math.hypot(x-(A[0]+t*dx),y-(A[1]+t*dy))}
+function divAt(x,y,k){const tol=12*k;let best=null,bd=1e9;cur()._D.forEach(d=>{const dd=segDist(x,y,d.a,d.b);if(dd<=d.g/2+tol&&dd<bd){bd=dd;best=d}});return best}
+function cornerAt(x,y,k){const s=S.sel;if(!S.dyn||!s||s.t!='p'||s.n.d||!s.n._q)return -1;const q=s.n._q;
+ return [q.tl,q.tr,q.br,q.bl].findIndex((pt0,ci)=>cornerCtl(s.n,ci)&&Math.hypot(x-pt0[0],y-pt0[1])<18*k)}
 cv.addEventListener('pointerdown',e=>{
  if(e.button==1){e.preventDefault();const w=$('wrap');drag={m:'view',sx:e.clientX,sy:e.clientY,l:w.scrollLeft,t:w.scrollTop};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';return}
  if(e.button==2)return;
@@ -350,12 +398,15 @@ cv.addEventListener('pointerdown',e=>{
  if(s&&s.t=='o'){const o=p.objs[s.i];
   if((TAILED.includes(o.st))&&Math.hypot(x-o.tx,y-o.ty)<hr){drag={m:'tail'};cv.setPointerCapture(e.pointerId);return}
   if(Math.hypot(x-(o.x+o.w),y-(o.y+o.h))<hr){drag={m:'rs'};cv.setPointerCapture(e.pointerId);return}}
- for(let i=p.objs.length-1;i>=0;i--){const o=p.objs[i];const L=o.pn&&p._L.find(q=>q.id==o.pn);if(L&&!(x>=L._r.x&&x<=L._r.x+L._r.w&&y>=L._r.y&&y<=L._r.y+L._r.h))continue;
+ for(let i=p.objs.length-1;i>=0;i--){const o=p.objs[i];const L=o.pn&&p._L.find(q=>q.id==o.pn);if(L&&!inQ(L._q,x,y))continue;
   if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h){S.sel={t:'o',i};drag={m:'mv',lx:x,ly:y};cv.setPointerCapture(e.pointerId);sync();render();return}}
+const ci=cornerAt(x,y,k);
+ if(ci>=0){drag=cornerStart(S.sel.n,ci);cv.setPointerCapture(e.pointerId);render();return}
  const d=divAt(x,y,k);
- if(d){const dir=d.n.d,sub=new Set();(function c(n){sub.add(n);if(n.d){c(n.a);c(n.b)}})(d.n);
-  const cand=p._D.filter(q=>q.n.d==dir&&!sub.has(q.n)).map(q=>dir=='col'?q.x+q.w/2:q.y+q.h/2);cand.push(dir=='col'?S.W/2:S.H/2);
-  drag={m:'div',n:d.n,cand,snap:null};cv.setPointerCapture(e.pointerId);render();return}
+ if(d){const N=d.n,dir=N.d,col=dir=='col',sub=new Set();(function c(n){sub.add(n);if(n.d){c(n.a);c(n.b)}})(N);
+  const cand=p._D.filter(q=>q.n.d==dir&&!sub.has(q.n)).map(q=>col?(q.a[0]+q.b[0])/2:(q.a[1]+q.b[1])/2);cand.push(col?S.W/2:S.H/2);
+  const Q=N._q,[P,B]=N._ep,tot=edgeLen(N)-(col?S.gv:S.gh);
+  drag={m:'div',n:N,cand,snap:null,r0:N.r,r20:N.r2,mid0:col?(P[0]+B[0])/2:(P[1]+B[1])/2,s0:col?x:y,tot};cv.setPointerCapture(e.pointerId);render();return}
  const n=leafAt(x,y);
  if(n){S.sel={t:'p',n};drag={m:'pan',lx:x,ly:y,n};cv.setPointerCapture(e.pointerId)}else{S.sel=null;if(e.pointerType=='touch'){const w=$('wrap');drag={m:'view',sx:e.clientX,sy:e.clientY,l:w.scrollLeft,t:w.scrollTop};cv.setPointerCapture(e.pointerId)}}
  sync();render();
@@ -363,12 +414,13 @@ cv.addEventListener('pointerdown',e=>{
 cv.addEventListener('pointermove',e=>{
  const [x,y,k]=pt(e),p=cur();
  if(drag&&drag.m=='view'){const w=$('wrap');w.scrollLeft=drag.l-(e.clientX-drag.sx);w.scrollTop=drag.t-(e.clientY-drag.sy);return}
- if(!drag){const d=divAt(x,y,k);cv.style.cursor=d?(d.n.d=='col'?'col-resize':'row-resize'):'crosshair';return}
+ if(!drag){if(cornerAt(x,y,k)>=0){cv.style.cursor='move';return}const d=divAt(x,y,k);cv.style.cursor=d?(d.n.d=='col'?'col-resize':'row-resize'):'crosshair';return}
  if(down&&Math.hypot(x-down.x,y-down.y)>6*k)drag.moved=true;
  if(drag.m=='pan'){const pn=drag.n;pn.ox+=x-drag.lx;pn.oy+=y-drag.ly;drag.lx=x;drag.ly=y;clampPan(pn,pn._r)}
- else if(drag.m=='div'){const n=drag.n,R=n._r,g=n.d=='col'?S.gv:S.gh,col=n.d=='col';let pos=col?x:y,bd=12*k;drag.snap=null;
+ else if(drag.m=='div'){const n=drag.n,col=n.d=='col';let pos=drag.mid0+((col?x:y)-drag.s0),bd=12*k;drag.snap=null;
   drag.cand.forEach(c=>{if(Math.abs(c-pos)<bd){bd=Math.abs(c-pos);drag.snap=c}});if(drag.snap!=null)pos=drag.snap;
-  const tot=(col?R.w:R.h)-g;if(tot>0)n.r=clamp((pos-g/2-(col?R.x:R.y))/tot,.05,.95)}
+  if(drag.tot>0){const dr=(pos-drag.mid0)/drag.tot;n.r=clamp(drag.r0+dr,.05,.95);if(drag.r20!=null)n.r2=clamp(drag.r20+dr,.05,.95)}}
+ else if(drag.m=='corner'){cornerMove(drag,[x,y])}
  else{const o=p.objs[S.sel.i];
   if(drag.m=='mv'){if(drag.moved&&o.an){o.an=null;sync()}const dx=x-drag.lx,dy=y-drag.ly;o.x+=dx;o.y+=dy;o.tx+=dx;o.ty+=dy;drag.lx=x;drag.ly=y}
   else if(drag.m=='tail'){o.tx=x;o.ty=y}
@@ -428,7 +480,7 @@ function sync(sw){
  const s=S.sel,p=cur();$('nosel').hidden=!!(s&&s.t=='p');$('nosel2').hidden=!!(s&&s.t=='o');$('pp').hidden=!(s&&s.t=='p');$('op').hidden=!(s&&s.t=='o');if(sw&&s)showTab(s.t=='p'?'t3':'t4');
  if(s&&s.t=='p'){const n=s.n;$('pt').textContent=n.d?T('Vùng gồm nhiều khung (đang chọn cả nhóm)'):T('Khung đơn');$('pimg').hidden=!!n.d;$('pz').value=n.z||1;$('pbd').checked=leavesOf(n).every(l=>!l.nb)}
  if(s&&s.t=='o'){const o=p.objs[s.i];$('tx').value=o.text;$('fs').value=o.fs;$('os').value=o.st;$('ob').checked=!!o.b;$('oin').value=o.pn?'1':'0';$('ou').checked=!!o.up;
-  $('oc').value=o.col||(isSfx(o.st)?SFXD[o.st][0]:'#111111');$('obg').value=o.bg||defBg(o.st);$('ooc').value=o.oc||(isSfx(o.st)?SFXD[o.st][1]:'#111111');$('off').value=o.ff||FONTS[0][0];document.querySelectorAll('#agrid button').forEach(b=>b.classList.toggle('on',b.dataset.a==o.an));
+  $('oc').value=o.col||(isSfx(o.st)?SFXD[o.st][0]:'#111111');$('obg').value=o.bg||defBg(o.st);$('ooc').value=o.oc||(isSfx(o.st)?SFXD[o.st][1]:'#111111');$('off').value=o.ff||FONTS[0][0];document.querySelectorAll('#agrid button').forEach(b=>b.classList.toggle('on',b.dataset.a==o.an));$('oam').value=o.am||(OVAL.includes(o.st)?'bleed':'flush');
   $('rbg').hidden=o.st=='text'||isSfx(o.st);$('roc').hidden=!isSfx(o.st)}
 }
 const so=()=>cur().objs[S.sel.i];
@@ -443,11 +495,12 @@ $('obg').oninput=e=>{so().bg=e.target.value;render()};
 $('ooc').oninput=e=>{so().oc=e.target.value;render()};
 $('pbd').onchange=e=>{leavesOf(S.sel.n).forEach(l=>l.nb=!e.target.checked);render()};
 [['lt','↖','Trên trái'],['ct','↑','Trên giữa'],['rt','↗','Trên phải'],['lm','←','Giữa trái'],['cm','●','Chính giữa'],['rm','→','Giữa phải'],['lb','↙','Dưới trái'],['cb','↓','Dưới giữa'],['rb','↘','Dưới phải']].forEach(([a,ch,tt])=>{
- const b=document.createElement('button');b.dataset.a=a;b.textContent=ch;b.title=tt;b.onclick=()=>{so().an=a;sync();render()};$('agrid').appendChild(b)});
+ const b=document.createElement('button');b.dataset.a=a;b.textContent=ch;b.title=tt;b.onclick=()=>{const o=so();if(!o.pn){layout(cur());const mx=o.x+o.w/2,my=o.y+o.h/2;if(cur()._L.some(q=>inQ(q._q,mx,my)))bindPanel(o)}o.an=a;sync();render()};$('agrid').appendChild(b)});
+$('oam').onchange=e=>{so().am=e.target.value;render()};
 $('anoff').onclick=()=>{so().an=null;sync();render()};
-function bindPanel(o){const p=cur();layout(p);const mx=o.x+o.w/2,my=o.y+o.h/2;let L=p._L.find(q=>{const r=q._r;return mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h});
+function bindPanel(o){const p=cur();layout(p);const mx=o.x+o.w/2,my=o.y+o.h/2;let L=p._L.find(q=>inQ(q._q,mx,my));
  if(!L){let bd=1e12;p._L.forEach(q=>{const r=q._r,d=Math.hypot(mx-(r.x+r.w/2),my-(r.y+r.h/2));if(d<bd){bd=d;L=q}})}
- if(!L)return;o.pn=L.id;const r=L._r,nx=clamp(o.x,r.x,Math.max(r.x,r.x+r.w-o.w)),ny=clamp(o.y,r.y,Math.max(r.y,r.y+r.h-o.h));
+ if(!L)return;o.pn=L.id;const r=L._r,nx=clamp(o.x,r.x-o.w/2,r.x+r.w-o.w/2),ny=clamp(o.y,r.y-o.h/2,r.y+r.h-o.h/2);
  o.tx+=nx-o.x;o.ty+=ny-o.y;o.x=nx;o.y=ny;o._lx=r.x;o._ly=r.y}
 $('ob').onchange=e=>{so().b=e.target.checked;render()};
 $('ou').onchange=e=>{so().up=e.target.checked;render()};
@@ -477,16 +530,18 @@ $('size').onchange=e=>{const v=SIZES[e.target.value];if(!v)return;S.W=v[1];S.H=v
 [['mg',300],['gh',200],['gv',200],['bw',40]].forEach(([k,mx])=>$(k).oninput=e=>{const v=parseFloat(e.target.value);if(isNaN(v))return;S[k]=clamp(v,0,mx);pgSave();render()});
 $('num').onchange=e=>{S.num=e.target.checked;pgSave();render()};
 $('numAl').onchange=e=>{S.numAl=e.target.value;pgSave();render()};
+$('dyn').onchange=e=>{S.dyn=e.target.checked;render()};
+$('straight').onclick=()=>{(function f(n){if(n.d){if(n.r2!=null){n.r=(n.r+n.r2)/2;n.r2=undefined}f(n.a);f(n.b)}})(cur().root);render()};
 function splitSel(dir){const s=S.sel;if(!s||s.t!='p'){st(T('Hãy chọn một khung trước'));return}const p=cur(),n=s.n,nl=leaf(),w={d:dir,r:n.d?.7:.5,a:n,b:nl};replaceNode(p,n,w);S.sel={t:'p',n:nl};sync();render()}
 $('splC').onclick=()=>splitSel('col');$('splR').onclick=()=>splitSel('row');
 $('par').onclick=()=>{const s=S.sel;if(!s||s.t!='p')return;const par=parentOf(cur().root,s.n);if(par){S.sel={t:'p',n:par};sync();render()}};
-function equalize(n){if(!n.d)return;const ch=[n];while(ch[ch.length-1].b.d==n.d)ch.push(ch[ch.length-1].b);ch.forEach((c,i)=>{c.r=1/(ch.length+1-i);equalize(c.a)});equalize(ch[ch.length-1].b)}
+function equalize(n){if(!n.d)return;const ch=[n];while(ch[ch.length-1].b.d==n.d)ch.push(ch[ch.length-1].b);ch.forEach((c,i)=>{c.r=1/(ch.length+1-i);c.r2=undefined;equalize(c.a)});equalize(ch[ch.length-1].b)}
 $('eq').onclick=()=>{const s=S.sel;if(!s||s.t!='p')return;const p=cur();let n=s.n;if(!n.d)n=parentOf(p.root,n);if(n){equalize(n);S.sel={t:'p',n};sync();render()}};
 $('pdel').onclick=()=>{const s=S.sel;if(!s||s.t!='p')return;const p=cur(),n=s.n,par=parentOf(p.root,n);if(!par){p.root=leaf()}else replaceNode(p,par,par.a===n?par.b:par.a);S.sel=null;sync();render()};
 function setSize(axis,val){const s=S.sel;if(!s||s.t!='p'||!(val>=40))return;const p=cur(),dir=axis=='w'?'col':'row';let ch=s.n,par=parentOf(p.root,ch);
  while(par&&par.d!=dir){ch=par;par=parentOf(p.root,par)}
  if(!par){st(T('Chiều này đang chiếm hết vùng nên không đổi được'));return}
- const R=par._r,tot=(dir=='col'?R.w:R.h)-(dir=='col'?S.gv:S.gh);if(tot<=0)return;par.r=clamp(par.a===ch?val/tot:1-val/tot,.05,.95);render()}
+ const tot=edgeLen(par)-(dir=='col'?S.gv:S.gh);if(tot<=0)return;const nr=clamp(par.a===ch?val/tot:1-val/tot,.05,.95),dr=nr-par.r;par.r=nr;if(par.r2!=null)par.r2=clamp(par.r2+dr,.05,.95);render()}
 $('pw').onchange=e=>setSize('w',parseFloat(e.target.value));$('ph').onchange=e=>setSize('h',parseFloat(e.target.value));
 $('addP').onclick=()=>{S.pages.push(newPage());S.cur=S.pages.length-1;S.sel=null;refresh()};
 $('dupP').onclick=()=>{S.pages.splice(S.cur+1,0,JSON.parse(JSON.stringify(cur(),(k,v)=>k[0]=='_'?undefined:v)));S.cur++;cur().num='';S.sel=null;refresh()};
@@ -521,7 +576,7 @@ $('viewer').addEventListener('click',()=>closeView(true));
 let tsx=0,tsy=0;
 $('viewer').addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY},{passive:true});
 $('viewer').addEventListener('touchend',e=>{const t=e.changedTouches[0];if(Math.abs(t.clientX-tsx)>60||Math.abs(t.clientY-tsy)>80){e.preventDefault();closeView(true)}});
-window.addEventListener('popstate',()=>closeView(false));
+window.addEventListener('popstate',()=>{if(!$('viewer').hidden){closeView(false);return}if(!nativeApp()&&!ignoreExit&&isDirty()){try{history.pushState({g:1},'')}catch(_){}$('exitdlg').hidden=false}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeView(true);hideCtx()}});
 
 /* ---------- menu chuột phải trên khung ---------- */
@@ -555,15 +610,15 @@ async function imgData(m){if(m._d)return m._d;const im=m.img,sc=Math.min(1,2000/
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return m._d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
 async function snapshot(embed){
- const sl=n=>n.d?{d:n.d,r:n.r,a:sl(n.a),b:sl(n.b)}:{id:n.id,i:n.img>=0?n.img:undefined,x:n.ox||undefined,y:n.oy||undefined,z:n.z!=1?n.z:undefined,nb:n.nb?1:undefined};
+ const sl=n=>n.d?{d:n.d,r:n.r,r2:n.r2,a:sl(n.a),b:sl(n.b)}:{id:n.id,i:n.img>=0?n.img:undefined,x:n.ox||undefined,y:n.oy||undefined,z:n.z!=1?n.z:undefined,nb:n.nb?1:undefined};
  const wm={...S.wm};delete wm.img;
- return{app:'tcmg',v:1,W:S.W,H:S.H,mg:S.mg,gh:S.gh,gv:S.gv,bw:S.bw,num:S.num,na:S.numAl,cur:S.cur,
+ return{app:'tcmg',v:1,W:S.W,H:S.H,mg:S.mg,gh:S.gh,gv:S.gv,bw:S.bw,num:S.num,na:S.numAl,dy:S.dyn?1:undefined,cur:S.cur,
   imgs:await Promise.all(S.lib.map(async m=>({n:m.name,s:m.size,m:m.lm,w:m.img?m.img.width:m.w,h:m.img?m.img.height:m.h,d:embed&&m.img?await imgData(m):undefined}))),
   pages:S.pages.map(p=>({n:p.num||undefined,t:sl(p.root),o:p.objs})),wm}}
 $('tsave').onclick=async()=>{let nm=$('tname').value.trim()||tName();if(!/\.tcmg$/i.test(nm))nm+='.tcmg';
  const emb=$('tembed').checked;if(emb&&S.lib.some(m=>m.img&&!m._d))st(T('Đang nén ảnh…'));
  const b=new Blob([JSON.stringify(await snapshot(emb),jrep)],{type:'application/json'});
- try{await saveBlob(nm,b);st(T('Đã lưu tạm')+': '+nm)}catch(e){st(e&&e.code=='declined'?T('Bạn đã huỷ tải'):T('Không tải được')+': '+((e&&e.message)||e))}};
+ try{await saveBlob(nm,b);markSaved();st(T('Đã lưu tạm')+': '+nm)}catch(e){st(e&&e.code=='declined'?T('Bạn đã huỷ tải'):T('Không tải được')+': '+((e&&e.message)||e))}};
 function syncSettings(){$('mg').value=S.mg;$('gh').value=S.gh;$('gv').value=S.gv;$('bw').value=S.bw;$('num').checked=S.num;$('numAl').value=S.numAl;
  let k=Object.keys(SIZES).find(q=>SIZES[q][1]==S.W&&SIZES[q][2]==S.H);
  if(!k){k='custom';let o=[...$('size').options].find(x=>x.value=='custom');if(!o){o=document.createElement('option');o.value='custom';$('size').appendChild(o)}o.textContent=S.W+'×'+S.H}
@@ -572,19 +627,19 @@ async function openTcmg(f){
  let d;try{d=JSON.parse(await f.text())}catch(_){d=null}
  if(!d||d.app!='tcmg'||!Array.isArray(d.pages)){st(T('File không hợp lệ'));return}
  S.lib.forEach(m=>{if(m.url)URL.revokeObjectURL(m.url)});
- S.W=d.W||S.W;S.H=d.H||S.H;S.mg=d.mg??S.mg;S.gh=d.gh??S.gh;S.gv=d.gv??S.gv;S.bw=d.bw??S.bw;S.num=!!d.num;S.numAl=d.na||'center';
+ S.W=d.W||S.W;S.H=d.H||S.H;S.mg=d.mg??S.mg;S.gh=d.gh??S.gh;S.gv=d.gv??S.gv;S.bw=d.bw??S.bw;S.num=!!d.num;S.numAl=d.na||'center';S.dyn=!!d.dy;$('dyn').checked=S.dyn;
  S.lib=await Promise.all((d.imgs||[]).map(async m=>{const rec={name:m.n,size:m.s,lm:m.m,w:m.w,h:m.h,img:null,url:null,missing:true};
   if(m.d){const im=new Image();im.src=m.d;try{await im.decode();rec.img=im;rec.url=m.d;rec.missing=false;rec._d=m.d}catch(_){}}return rec}));
- const bl=t=>t.d?{d:t.d,r:t.r,a:bl(t.a),b:bl(t.b)}:{id:t.id||nid(),img:t.i??-1,ox:t.x||0,oy:t.y||0,z:t.z||1,nb:!!t.nb};
+ const bl=t=>t.d?{d:t.d,r:t.r,r2:t.r2,a:bl(t.a),b:bl(t.b)}:{id:t.id||nid(),img:t.i??-1,ox:t.x||0,oy:t.y||0,z:t.z||1,nb:!!t.nb};
  S.pages=d.pages.map(p=>({root:bl(p.t),objs:p.o||[],num:p.n||''}));if(!S.pages.length)S.pages=[newPage()];
  Object.assign(S.wm,d.wm||{},{img:null});wmSync();
  S.cur=clamp(d.cur||0,0,S.pages.length-1);S.sel=null;syncSettings();applyView();addThumbs();refresh();
  const miss=S.lib.filter(m=>m.missing).length;
- if(miss){showTab('t1');st(T('Đã mở')+' '+f.name+'. '+T('Còn')+' '+miss+' '+T('ảnh chưa liên kết'))}else st(T('Đã mở')+' '+f.name)}
+ markSaved();if(miss){showTab('t1');st(T('Đã mở')+' '+f.name+'. '+T('Còn')+' '+miss+' '+T('ảnh chưa liên kết'))}else st(T('Đã mở')+' '+f.name)}
 $('topen').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await openTcmg(f)};
 
 /* ---------- ngôn ngữ ---------- */
-const EN={"Công cụ ghép trang truyện tranh": "Comic Page Maker", "👁 Xem": "👁 View", "Tải trang này (PNG)": "Download this page (PNG)", "Tải tất cả các trang": "Download all pages", "Ảnh": "Images", "Trang": "Page", "Khung": "Frame", "Chữ": "Text", "Bản quyền": "Copyright", "＋ Tải ảnh lên": "＋ Upload images", "Xoá tất cả ảnh": "Remove all images", "Chưa có ảnh": "No images yet", "Chọn lại ảnh…": "Re-select images…", "Chọn một khung rồi bấm ảnh, hoặc kéo ảnh thả vào khung. Rê chuột lên ảnh và bấm × để bỏ ảnh đó.": "Select a frame then click an image, or drag an image into a frame. Hover an image and click × to remove it.", "＋ Trang mới": "＋ New page", "Nhân đôi": "Duplicate", "Xoá trang": "Delete page", "Khổ giấy (nên chọn trước khi thêm chữ)": "Paper size (choose before adding text)", "Lề (px)": "Margin (px)", "Viền (px)": "Border (px)", "Cách khung ngang (px)": "Row gap (px)", "Cách khung dọc (px)": "Column gap (px)", "Cách khung ngang: khe giữa 2 hàng. Cách khung dọc: khe giữa 2 cột.": "Row gap: space between two rows. Column gap: space between two columns.", "Hiện số trang": "Show page number", "Vị trí số trang": "Page number position", "Căn giữa": "Center", "Căn trái": "Left", "Căn phải": "Right", "Số hiển thị trên trang này (để trống = tự đánh số)": "Number shown on this page (empty = automatic)", "Lưu tạm / mở lại": "Save draft / reopen", "Tên file lưu tạm": "Draft file name", "Lưu tạm (.tcmg)": "Save draft (.tcmg)", "Mở file .tcmg": "Open .tcmg file", "Chia 2 cột ▯|▯": "Split into 2 columns ▯|▯", "Chia 2 hàng ▭/▭": "Split into 2 rows ▭/▭", "Chọn vùng cha ⬆": "Select parent area ⬆", "Chia đều": "Distribute evenly", "Xoá khung": "Delete frame", "Bố cục mẫu": "Layout templates", "Tên bố cục mới": "New layout name", "＋ Lưu bố cục này": "＋ Save this layout", "Bấm tên mẫu để áp dụng cho trang hiện tại (ảnh được giữ theo thứ tự khung). Mẫu tự lưu được lưu trong trình duyệt của bạn.": "Click a template to apply it to this page (images are kept in frame order). Your own templates are stored in this browser.", "Kéo khe giữa các khung để đổi kích thước, khe tự bắt thẳng hàng.": "Drag the gap between frames to resize; gaps snap into alignment.", "Bấm vào một khung trên trang để chỉnh.": "Click a frame on the page to edit it.", "Rộng (px)": "Width (px)", "Cao (px)": "Height (px)", "Hiện viền khung": "Show frame border", "Phóng to ảnh trong khung": "Zoom image in frame", "Bỏ ảnh khỏi khung": "Remove image from frame", "Đặt lại vị trí ảnh": "Reset image position", "Bấm vào một bóng thoại trên trang để chỉnh.": "Click a speech bubble on the page to edit it.", "Nội dung": "Content", "Kiểu": "Style", "Vị trí khung thoại": "Bubble placement", "Đè lên cả trang (có thể tràn ra ngoài khung)": "On top of the page (may overflow frames)", "Nằm trong 1 khung hình (cắt theo khung, đi theo khung)": "Inside one frame (clipped to it, follows it)", "Font chữ": "Font", "Cỡ chữ": "Font size", "In đậm": "Bold", "IN HOA": "UPPERCASE", "Màu chữ": "Text color", "Màu nền khung": "Bubble fill color", "Màu viền / bóng chữ": "Outline / shadow color", "Đưa lên trên": "Bring to front", "Xoá": "Delete", "Kéo bóng để di chuyển, kéo chấm đỏ để chỉnh đuôi, kéo chấm xanh ở góc để đổi cỡ.": "Drag the bubble to move it, the red dot to adjust the tail, the blue dot at the corner to resize.", "Thêm một dòng chữ hoặc một hình đè lên toàn bộ các trang (hiện cả trong ảnh xuất ra) để làm dấu bản quyền.": "Add a line of text or an image over every page (also in exported images) as a copyright mark.", "Bật dấu bản quyền": "Enable copyright mark", "Loại": "Type", "Dòng chữ": "Text line", "Hình ảnh / logo": "Image / logo", "Cỡ chữ (px)": "Font size (px)", "Chọn hình": "Choose image", "Chiều rộng hình (% bề rộng trang)": "Image width (% of page width)", "Độ đậm (%)": "Opacity (%)", "Xoay (độ)": "Rotation (deg)", "Vị trí": "Position", "Giữa trang": "Page center", "Góc dưới phải": "Bottom right", "Góc dưới trái": "Bottom left", "Lặp kín trang": "Tile across page", "Thu nhỏ": "Zoom out", "Zoom": "Zoom", "Phóng to": "Zoom in", "Vừa khung": "Fit", "Lăn chuột giữa để zoom trang, giữ chuột giữa rồi kéo để di chuyển. Các điểm chọn chỉ hiện khi chỉnh sửa, không có trong ảnh tải về.": "Scroll the mouse wheel to zoom the page, hold the middle button and drag to pan. Selection marks only show while editing, not in downloaded images.", "Chạm hoặc vuốt để thoát": "Tap or swipe to exit", "Thoại": "Speech", "Thoại chữ nhật": "Rect speech", "Thì thầm": "Whisper", "Run sợ": "Shaky", "Hét": "Shout", "Nổ": "Burst", "Suy nghĩ": "Thought", "Mây nghĩ": "Cloud thought", "Nền đen": "Dark", "Dẫn truyện": "Narration", "Dẫn truyện bo tròn": "Rounded narration", "Chữ trơn": "Plain text", "Chữ viền trắng": "White outline", "Chữ nổi 3D": "3D text", "Chữ viền dày": "Thick outline", "Chữ neon": "Neon", "Chữ nhún": "Bouncy", "Chữ cong": "Curved", "Chữ lửa": "Fire", "A4 dọc (1240×1754)": "A4 portrait (1240×1754)", "Truyện tranh (1200×1800)": "Comic (1200×1800)", "Vuông (1500×1500)": "Square (1500×1500)", "A4 ngang (1754×1240)": "A4 landscape (1754×1240)", "Xoá mẫu này": "Delete this template", "Đã lưu bố cục": "Saved layout", "ảnh": "images", "Còn": "Still", "ảnh chưa liên kết": "image(s) not linked", "Chưa liên kết, bấm Chọn lại ảnh": "Not linked, click Re-select images", "Bỏ ảnh này": "Remove this image", "Bấm lại để xác nhận": "Click again to confirm", "Vùng gồm nhiều khung (đang chọn cả nhóm)": "Area with several frames (whole group selected)", "Khung đơn": "Single frame", "Hãy chọn một khung trước": "Select a frame first", "Chiều này đang chiếm hết vùng nên không đổi được": "This dimension fills the whole area, so it cannot be changed", "Chọn ảnh…": "Choose image…", "Xoá ảnh khỏi khung": "Remove image from frame", "Thêm khung bên phải": "Add frame on the right", "Thêm khung bên trái": "Add frame on the left", "Thêm khung lên trên": "Add frame above", "Thêm khung xuống dưới": "Add frame below", "Ẩn viền khung": "Hide frame border", "Đã xuất trang": "Exported page", "Bạn đã huỷ tải": "Download cancelled", "Không tải được": "Could not download", "Đang xuất trang": "Exporting page", "Đã xuất": "Exported", "trang": "page(s)", "Dừng sau": "Stopped after", "Đã lưu tạm": "Draft saved", "File không hợp lệ": "Invalid file", "Đã mở": "Opened", "Kéo trong khung để dời ảnh. Phóng to ảnh: giữ Shift + lăn chuột, hoặc chụm 2 ngón trên khung (điện thoại). Bấm chuột phải (nhấn giữ trên điện thoại) vào khung để mở menu nhanh.": "Drag inside a frame to move the image. Zoom the image: hold Shift + scroll, or pinch with 2 fingers on the frame (phone). Right-click (long-press on phone) a frame for the quick menu.", "Mặc định file kèm ảnh đã nén nên mở lại là có ảnh ngay (file nặng hơn). Bỏ chọn nếu muốn file rất nhẹ: khi mở lại bạn phải chọn lại các ảnh gốc, app tự ghép theo tên file.": "By default the file includes compressed images, so reopening shows them right away (larger file). Untick for a very small file: when reopening you must re-select the original images and the app matches them by file name.", "Kèm ảnh (nén) trong file": "Include images (compressed) in the file", "Đang nén ảnh…": "Compressing images…", "Bám góc / cạnh": "Anchor to corner / edge", "Bỏ bám": "Unanchor", "Bám vào góc hoặc cạnh của khung (nếu bóng nằm trong khung) hoặc của trang. Kéo bóng đi chỗ khác để bỏ bám.": "Anchors to a corner or edge of the frame (if the bubble is inside a frame) or of the page. Drag the bubble elsewhere to unanchor.", "Trên trái": "Top left", "Trên giữa": "Top center", "Trên phải": "Top right", "Giữa trái": "Middle left", "Chính giữa": "Center", "Giữa phải": "Middle right", "Dưới trái": "Bottom left", "Dưới giữa": "Bottom center", "Dưới phải": "Bottom right", "Giới thiệu chức năng": "Feature guide", "Bắt đầu": "Get started", "Không hiện lại lần sau": "Don't show again", "Ảnh.": "Images.", "Khung.": "Frames.", "Chữ.": "Text.", "Trang.": "Page.", "Bản quyền.": "Copyright.", "Xem.": "View.", "Lưu tạm.": "Save draft.", "Zoom.": "Zoom.", "Điện thoại.": "Phone.", "Xuất.": "Export.", "Tải nhiều ảnh cùng lúc, chọn một khung rồi bấm ảnh hoặc kéo thả vào khung. Bấm × để bỏ từng ảnh.": "Upload many images at once, select a frame then click an image or drag it into the frame. Click × to remove an image.", "Chia cột/hàng để tạo bố cục, kéo khe giữa các khung để đổi kích thước (tự bắt thẳng hàng). Bấm chuột phải (nhấn giữ trên điện thoại) vào khung để chọn ảnh, thêm khung, ẩn viền.": "Split into columns/rows to build a layout, drag the gap between frames to resize (snaps into alignment). Right-click (long-press on phone) a frame to pick an image, add frames or hide its border.", "19 kiểu khung thoại và chữ hiệu ứng, đổi font, màu chữ, màu nền; bám vào góc hoặc cạnh trang/khung; đặt trong một khung hình hoặc đè lên cả trang.": "19 bubble and effect-text styles, change font, text and fill colors; anchor to a corner or edge of the page/frame; place inside one frame or over the whole page.", "Chỉnh lề, cách khung ngang/dọc, viền, số trang. Các thông số này được nhớ cho lần mở sau.": "Set margin, row/column gaps, border and page number. These settings are remembered for next time.", "Thêm chữ hoặc logo đè lên mọi trang khi xuất ảnh.": "Add text or a logo over every page when exporting.", "Nút Xem hiện trang toàn màn hình, chạm hoặc vuốt để thoát.": "The View button shows the page full screen; tap or swipe to exit.", "Lưu file .tcmg (kèm ảnh nén) để mở lại chỉnh sửa tiếp.": "Save a .tcmg file (with compressed images) to reopen and keep editing.", "Dùng thanh zoom hoặc lăn chuột giữa để zoom trang. Giữ Shift + lăn chuột để phóng ảnh trong khung.": "Use the zoom bar or the mouse wheel to zoom the page. Hold Shift + scroll to zoom the image inside a frame.", "Chụm 2 ngón trên một khung để phóng ảnh trong khung, chụm ở ngoài khung để zoom cả trang, kéo 1 ngón ở vùng trống để di chuyển trang.": "Pinch with 2 fingers on a frame to zoom the image in it, pinch outside frames to zoom the whole page, drag with 1 finger on an empty area to pan the page.", "Tải từng trang hoặc tất cả các trang thành ảnh PNG.": "Download one page or all pages as PNG images."};
+const EN={"Công cụ ghép trang truyện tranh": "Comic Page Maker", "👁 Xem": "👁 View", "Tải trang này (PNG)": "Download this page (PNG)", "Tải tất cả các trang": "Download all pages", "Ảnh": "Images", "Trang": "Page", "Khung": "Frame", "Chữ": "Text", "Bản quyền": "Copyright", "＋ Tải ảnh lên": "＋ Upload images", "Xoá tất cả ảnh": "Remove all images", "Chưa có ảnh": "No images yet", "Chọn lại ảnh…": "Re-select images…", "Chọn một khung rồi bấm ảnh, hoặc kéo ảnh thả vào khung. Rê chuột lên ảnh và bấm × để bỏ ảnh đó.": "Select a frame then click an image, or drag an image into a frame. Hover an image and click × to remove it.", "＋ Trang mới": "＋ New page", "Nhân đôi": "Duplicate", "Xoá trang": "Delete page", "Khổ giấy (nên chọn trước khi thêm chữ)": "Paper size (choose before adding text)", "Lề (px)": "Margin (px)", "Viền (px)": "Border (px)", "Cách khung ngang (px)": "Row gap (px)", "Cách khung dọc (px)": "Column gap (px)", "Cách khung ngang: khe giữa 2 hàng. Cách khung dọc: khe giữa 2 cột.": "Row gap: space between two rows. Column gap: space between two columns.", "Hiện số trang": "Show page number", "Vị trí số trang": "Page number position", "Căn giữa": "Center", "Căn trái": "Left", "Căn phải": "Right", "Số hiển thị trên trang này (để trống = tự đánh số)": "Number shown on this page (empty = automatic)", "Lưu tạm / mở lại": "Save draft / reopen", "Tên file lưu tạm": "Draft file name", "Lưu tạm (.tcmg)": "Save draft (.tcmg)", "Mở file .tcmg": "Open .tcmg file", "Chia 2 cột ▯|▯": "Split into 2 columns ▯|▯", "Chia 2 hàng ▭/▭": "Split into 2 rows ▭/▭", "Chọn vùng cha ⬆": "Select parent area ⬆", "Chia đều": "Distribute evenly", "Xoá khung": "Delete frame", "Bố cục mẫu": "Layout templates", "Tên bố cục mới": "New layout name", "＋ Lưu bố cục này": "＋ Save this layout", "Bấm tên mẫu để áp dụng cho trang hiện tại (ảnh được giữ theo thứ tự khung). Mẫu tự lưu được lưu trong trình duyệt của bạn.": "Click a template to apply it to this page (images are kept in frame order). Your own templates are stored in this browser.", "Kéo khe giữa các khung để đổi kích thước, khe tự bắt thẳng hàng.": "Drag the gap between frames to resize; gaps snap into alignment.", "Bấm vào một khung trên trang để chỉnh.": "Click a frame on the page to edit it.", "Rộng (px)": "Width (px)", "Cao (px)": "Height (px)", "Hiện viền khung": "Show frame border", "Phóng to ảnh trong khung": "Zoom image in frame", "Bỏ ảnh khỏi khung": "Remove image from frame", "Đặt lại vị trí ảnh": "Reset image position", "Bấm vào một bóng thoại trên trang để chỉnh.": "Click a speech bubble on the page to edit it.", "Nội dung": "Content", "Kiểu": "Style", "Vị trí khung thoại": "Bubble placement", "Đè lên cả trang (có thể tràn ra ngoài khung)": "On top of the page (may overflow frames)", "Nằm trong 1 khung hình (cắt theo khung, đi theo khung)": "Inside one frame (clipped to it, follows it)", "Font chữ": "Font", "Cỡ chữ": "Font size", "In đậm": "Bold", "IN HOA": "UPPERCASE", "Màu chữ": "Text color", "Màu nền khung": "Bubble fill color", "Màu viền / bóng chữ": "Outline / shadow color", "Đưa lên trên": "Bring to front", "Xoá": "Delete", "Kéo bóng để di chuyển, kéo chấm đỏ để chỉnh đuôi, kéo chấm xanh ở góc để đổi cỡ.": "Drag the bubble to move it, the red dot to adjust the tail, the blue dot at the corner to resize.", "Thêm một dòng chữ hoặc một hình đè lên toàn bộ các trang (hiện cả trong ảnh xuất ra) để làm dấu bản quyền.": "Add a line of text or an image over every page (also in exported images) as a copyright mark.", "Bật dấu bản quyền": "Enable copyright mark", "Loại": "Type", "Dòng chữ": "Text line", "Hình ảnh / logo": "Image / logo", "Cỡ chữ (px)": "Font size (px)", "Chọn hình": "Choose image", "Chiều rộng hình (% bề rộng trang)": "Image width (% of page width)", "Độ đậm (%)": "Opacity (%)", "Xoay (độ)": "Rotation (deg)", "Vị trí": "Position", "Giữa trang": "Page center", "Góc dưới phải": "Bottom right", "Góc dưới trái": "Bottom left", "Lặp kín trang": "Tile across page", "Thu nhỏ": "Zoom out", "Zoom": "Zoom", "Phóng to": "Zoom in", "Vừa khung": "Fit", "Lăn chuột giữa để zoom trang, giữ chuột giữa rồi kéo để di chuyển. Các điểm chọn chỉ hiện khi chỉnh sửa, không có trong ảnh tải về.": "Scroll the mouse wheel to zoom the page, hold the middle button and drag to pan. Selection marks only show while editing, not in downloaded images.", "Chạm hoặc vuốt để thoát": "Tap or swipe to exit", "Thoại": "Speech", "Thoại chữ nhật": "Rect speech", "Thì thầm": "Whisper", "Run sợ": "Shaky", "Hét": "Shout", "Nổ": "Burst", "Suy nghĩ": "Thought", "Mây nghĩ": "Cloud thought", "Nền đen": "Dark", "Dẫn truyện": "Narration", "Dẫn truyện bo tròn": "Rounded narration", "Chữ trơn": "Plain text", "Chữ viền trắng": "White outline", "Chữ nổi 3D": "3D text", "Chữ viền dày": "Thick outline", "Chữ neon": "Neon", "Chữ nhún": "Bouncy", "Chữ cong": "Curved", "Chữ lửa": "Fire", "A4 dọc (1240×1754)": "A4 portrait (1240×1754)", "Truyện tranh (1200×1800)": "Comic (1200×1800)", "Vuông (1500×1500)": "Square (1500×1500)", "A4 ngang (1754×1240)": "A4 landscape (1754×1240)", "Xoá mẫu này": "Delete this template", "Đã lưu bố cục": "Saved layout", "ảnh": "images", "Còn": "Still", "ảnh chưa liên kết": "image(s) not linked", "Chưa liên kết, bấm Chọn lại ảnh": "Not linked, click Re-select images", "Bỏ ảnh này": "Remove this image", "Bấm lại để xác nhận": "Click again to confirm", "Vùng gồm nhiều khung (đang chọn cả nhóm)": "Area with several frames (whole group selected)", "Khung đơn": "Single frame", "Hãy chọn một khung trước": "Select a frame first", "Chiều này đang chiếm hết vùng nên không đổi được": "This dimension fills the whole area, so it cannot be changed", "Chọn ảnh…": "Choose image…", "Xoá ảnh khỏi khung": "Remove image from frame", "Thêm khung bên phải": "Add frame on the right", "Thêm khung bên trái": "Add frame on the left", "Thêm khung lên trên": "Add frame above", "Thêm khung xuống dưới": "Add frame below", "Ẩn viền khung": "Hide frame border", "Đã xuất trang": "Exported page", "Bạn đã huỷ tải": "Download cancelled", "Không tải được": "Could not download", "Đang xuất trang": "Exporting page", "Đã xuất": "Exported", "trang": "page(s)", "Dừng sau": "Stopped after", "Đã lưu tạm": "Draft saved", "File không hợp lệ": "Invalid file", "Đã mở": "Opened", "Kéo trong khung để dời ảnh. Phóng to ảnh: giữ Shift + lăn chuột, hoặc chụm 2 ngón trên khung (điện thoại). Bấm chuột phải (nhấn giữ trên điện thoại) vào khung để mở menu nhanh.": "Drag inside a frame to move the image. Zoom the image: hold Shift + scroll, or pinch with 2 fingers on the frame (phone). Right-click (long-press on phone) a frame for the quick menu.", "Mặc định file kèm ảnh đã nén nên mở lại là có ảnh ngay (file nặng hơn). Bỏ chọn nếu muốn file rất nhẹ: khi mở lại bạn phải chọn lại các ảnh gốc, app tự ghép theo tên file.": "By default the file includes compressed images, so reopening shows them right away (larger file). Untick for a very small file: when reopening you must re-select the original images and the app matches them by file name.", "Kèm ảnh (nén) trong file": "Include images (compressed) in the file", "Đang nén ảnh…": "Compressing images…", "Bám góc / cạnh": "Anchor to corner / edge", "Bỏ bám": "Unanchor", "Bám vào góc hoặc cạnh của khung (nếu bóng nằm trong khung) hoặc của trang. Kéo bóng đi chỗ khác để bỏ bám.": "Anchors to a corner or edge of the frame (if the bubble is inside a frame) or of the page. Drag the bubble elsewhere to unanchor.", "Trên trái": "Top left", "Trên giữa": "Top center", "Trên phải": "Top right", "Giữa trái": "Middle left", "Chính giữa": "Center", "Giữa phải": "Middle right", "Dưới trái": "Bottom left", "Dưới giữa": "Bottom center", "Dưới phải": "Bottom right", "Giới thiệu chức năng": "Feature guide", "Bắt đầu": "Get started", "Không hiện lại lần sau": "Don't show again", "Ảnh.": "Images.", "Khung.": "Frames.", "Chữ.": "Text.", "Trang.": "Page.", "Bản quyền.": "Copyright.", "Xem.": "View.", "Lưu tạm.": "Save draft.", "Zoom.": "Zoom.", "Điện thoại.": "Phone.", "Xuất.": "Export.", "Tải nhiều ảnh cùng lúc, chọn một khung rồi bấm ảnh hoặc kéo thả vào khung. Bấm × để bỏ từng ảnh.": "Upload many images at once, select a frame then click an image or drag it into the frame. Click × to remove an image.", "Chia cột/hàng để tạo bố cục, kéo khe giữa các khung để đổi kích thước (tự bắt thẳng hàng). Bấm chuột phải (nhấn giữ trên điện thoại) vào khung để chọn ảnh, thêm khung, ẩn viền.": "Split into columns/rows to build a layout, drag the gap between frames to resize (snaps into alignment). Right-click (long-press on phone) a frame to pick an image, add frames or hide its border.", "19 kiểu khung thoại và chữ hiệu ứng, đổi font, màu chữ, màu nền; bám vào góc hoặc cạnh trang/khung; đặt trong một khung hình hoặc đè lên cả trang.": "19 bubble and effect-text styles, change font, text and fill colors; anchor to a corner or edge of the page/frame; place inside one frame or over the whole page.", "Chỉnh lề, cách khung ngang/dọc, viền, số trang. Các thông số này được nhớ cho lần mở sau.": "Set margin, row/column gaps, border and page number. These settings are remembered for next time.", "Thêm chữ hoặc logo đè lên mọi trang khi xuất ảnh.": "Add text or a logo over every page when exporting.", "Nút Xem hiện trang toàn màn hình, chạm hoặc vuốt để thoát.": "The View button shows the page full screen; tap or swipe to exit.", "Lưu file .tcmg (kèm ảnh nén) để mở lại chỉnh sửa tiếp.": "Save a .tcmg file (with compressed images) to reopen and keep editing.", "Dùng thanh zoom hoặc lăn chuột giữa để zoom trang. Giữ Shift + lăn chuột để phóng ảnh trong khung.": "Use the zoom bar or the mouse wheel to zoom the page. Hold Shift + scroll to zoom the image inside a frame.", "Chụm 2 ngón trên một khung để phóng ảnh trong khung, chụm ở ngoài khung để zoom cả trang, kéo 1 ngón ở vùng trống để di chuyển trang.": "Pinch with 2 fingers on a frame to zoom the image in it, pinch outside frames to zoom the whole page, drag with 1 finger on an empty area to pan the page.", "Bấm biểu tượng lưu để tải trang hiện tại, biểu tượng lưu All để tải tất cả các trang thành ảnh PNG.": "Click the save icon to download the current page, the save All icon to download every page as PNG images.", "Giọng nói.": "Voice.", "Bấm nút 🎤 trong tab Chữ để đọc lời thoại thay vì gõ.": "Click the 🎤 button in the Text tab to dictate the dialogue instead of typing.", "🎤 Nhập giọng nói": "🎤 Voice input", "⏹ Dừng": "⏹ Stop", "Nhập lời thoại bằng giọng nói": "Dictate the dialogue by voice", "Thiết bị chưa hỗ trợ nhập giọng nói": "This device does not support voice input", "Chưa cấp quyền micro": "Microphone permission not granted", "Hãy nói lời thoại": "Say the dialogue", "Không nhận được giọng nói": "Could not capture speech", "Trình duyệt này chưa hỗ trợ nhập giọng nói": "This browser does not support voice input", "Thoát ứng dụng?": "Exit the app?", "Bạn đang sửa trang truyện chưa lưu. Có muốn lưu tạm trước khi thoát không?": "You have unsaved changes. Save a draft before exiting?", "Lưu tạm rồi thoát": "Save draft and exit", "Thoát, không lưu": "Exit without saving", "Ở lại": "Stay", "Kiểu bám": "Anchor style", "Tràn vào góc (cắt theo khung, như truyện tranh)": "Bleed into the corner (clipped by the frame, comic style)", "Sát lề (nằm gọn trong)": "Flush to the edge (stays inside)", "Khung động (kéo góc để nghiêng khe)": "Dynamic frames (drag corners to slant gaps)", "Khi bật: chọn 1 khung rồi kéo các chấm tím ở góc để đổi hình dạng, các góc khác giữ nguyên, các khung kề bên tự co giãn để giữ đúng khoảng cách. Khi tắt: các khe luôn thẳng như cũ.": "When on: select a frame and drag the purple dots at its corners to reshape it; the other corners stay put and neighbouring frames adjust to keep the gaps. When off: gaps stay straight as before.", "Làm thẳng các khe": "Straighten gaps", "Khung động.": "Dynamic frames.", "Bật ô \"Khung động\" trong tab Khung để kéo góc của một khung, làm nghiêng các khe giữa khung mà vẫn giữ đúng khoảng cách.": "Tick \"Dynamic frames\" in the Frame tab to drag a frame corner and slant the gaps while keeping the spacing."};
 const T=s=>(S.lang=='en'&&EN[s])||s;
 const origT=new WeakMap();
 function applyLang(){const en=S.lang=='en';document.documentElement.lang=S.lang;
@@ -610,13 +665,52 @@ cv.addEventListener('pointermove',e=>{if(e.pointerType!='touch'||!tp.has(e.point
 const tup=e=>{tp.delete(e.pointerId);if(tp.size<2)pin=null};
 cv.addEventListener('pointerup',tup,true);cv.addEventListener('pointercancel',tup,true);
 
+/* ---------- nhập lời thoại bằng giọng nói ---------- */
+let recOn=null;
+function micSet(on){$('mic').classList.toggle('rec',on);$('mic').textContent=on?T('⏹ Dừng'):T('🎤 Nhập giọng nói')}
+function insertVoice(t){const tx=$('tx');if(!t||!S.sel||S.sel.t!='o')return;const a=tx.selectionStart,b=tx.selectionEnd,pre=(a>0&&a==b&&!/\s$/.test(tx.value.slice(0,a)))?' ':'';
+ tx.setRangeText(pre+t,a,b,'end');so().text=tx.value;render();tx.focus()}
+async function micToggle(){
+ const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.SpeechRecognition,lang=S.lang=='en'?'en-US':'vi-VN';
+ if(recOn){try{recOn.stop()}catch(_){}return}
+ if(C&&C.isNativePlatform&&C.isNativePlatform()&&P){
+  try{const av=await P.available();if(!av.available){st(T('Thiết bị chưa hỗ trợ nhập giọng nói'));return}
+   const pm=await P.requestPermissions();if(pm&&pm.speechRecognition&&pm.speechRecognition!='granted'){st(T('Chưa cấp quyền micro'));return}
+   micSet(true);const r=await P.start({language:lang,maxResults:1,partialResults:false,popup:true,prompt:T('Hãy nói lời thoại')});micSet(false);
+   if(r&&r.matches&&r.matches[0])insertVoice(r.matches[0])}catch(e){micSet(false);st(T('Không nhận được giọng nói'))}return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){st(T('Trình duyệt này chưa hỗ trợ nhập giọng nói'));return}
+ const r=new SR();r.lang=lang;r.interimResults=true;r.continuous=false;recOn=r;micSet(true);
+ r.onresult=e=>{let fin='',im='';for(let i=e.resultIndex;i<e.results.length;i++){const q=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=q;else im+=q}if(im)st(im);if(fin)insertVoice(fin.trim())};
+ r.onerror=e=>{st(T('Không nhận được giọng nói')+(e&&e.error?': '+e.error:''))};
+ r.onend=()=>{recOn=null;micSet(false)};
+ try{r.start()}catch(_){recOn=null;micSet(false)}}
+$('mic').onclick=micToggle;
+
+/* ---------- hỏi lưu khi thoát ---------- */
+const sig=()=>JSON.stringify([S.pages.map(p=>[p.root,p.objs,p.num]),S.lib.map(m=>m.name+'|'+m.size),S.W,S.H,S.mg,S.gh,S.gv,S.bw],jrep);
+let savedSig='',ignoreExit=false;
+const hasWork=()=>S.lib.some(m=>m.img)||S.pages.some(p=>p.objs.length||leavesOf(p.root).length>1);
+const isDirty=()=>hasWork()&&sig()!=savedSig;
+const markSaved=()=>{savedSig=sig()};
+const nativeApp=()=>{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())};
+function doExit(){ignoreExit=true;const C=window.Capacitor,A=C&&C.Plugins&&C.Plugins.App;if(A&&A.exitApp){A.exitApp();return}try{window.close()}catch(_){}try{history.back()}catch(_){}}
+function askExit(){if(!isDirty()){doExit();return}$('exitdlg').hidden=false}
+$('exStay').onclick=()=>{$('exitdlg').hidden=true};
+$('exNo').onclick=()=>{$('exitdlg').hidden=true;doExit()};
+$('exSave').onclick=async()=>{$('exitdlg').hidden=true;await $('tsave').onclick();if(!isDirty())doExit()};
+window.addEventListener('beforeunload',e=>{if(!ignoreExit&&isDirty()){e.preventDefault();e.returnValue=''}});
+{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+ if(A&&A.addListener)A.addListener('backButton',()=>{if(!$('viewer').hidden){closeView(true);return}if(!$('intro').hidden){closeIntro();return}if(!$('exitdlg').hidden){$('exitdlg').hidden=true;return}if(!$('ctx').hidden){hideCtx();return}askExit()});
+ else if(!nativeApp()){try{history.replaceState({g:0},'');history.pushState({g:1},'')}catch(_){}}}
+
 /* ---------- giới thiệu chức năng ---------- */
 function showIntro(){let off=false;try{off=localStorage.getItem('cm_intro_off')=='1'}catch(_){}$('introNo').checked=off;$('intro').hidden=false}
 function closeIntro(){try{if($('introNo').checked)localStorage.setItem('cm_intro_off','1');else localStorage.removeItem('cm_intro_off')}catch(_){}$('intro').hidden=true}
 $('helpBtn').onclick=showIntro;$('introOk').onclick=closeIntro;
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('intro').hidden)closeIntro()});
 
-S.pages.push(newPage());renderPresets();wmSync();syncSettings();refresh();
+S.pages.push(newPage());renderPresets();wmSync();syncSettings();refresh();markSaved();
 if(document.fonts&&document.fonts.load)document.fonts.load('34px "Patrick Hand"','Việt ạ ế ộ').then(render).catch(()=>{});
 let lg0='vi';try{lg0=localStorage.getItem('cm_lang')||'vi'}catch(_){}
 setLang(lg0=='en'?'en':'vi');
