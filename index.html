@@ -2,10 +2,25 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#e5472f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Công cụ ghép trang truyện tranh</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Itim&family=Baloo+2:wght@400;700&family=Bangers&family=Lobster&family=Pacifico&family=Mali:wght@400;700&family=Sriracha&family=Dancing+Script:wght@400;700&family=Oswald:wght@400;700&family=Comfortaa:wght@400;700&family=Be+Vietnam+Pro:wght@400;700&display=swap">
+
 <style>
+@font-face{font-family:"Patrick Hand";src:local("Patrick Hand"),url("fonts/PatrickHand.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Itim";src:local("Itim"),url("fonts/Itim.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Baloo 2";src:local("Baloo 2"),url("fonts/Baloo2.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Bangers";src:local("Bangers"),url("fonts/Bangers.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Lobster";src:local("Lobster"),url("fonts/Lobster.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Pacifico";src:local("Pacifico"),url("fonts/Pacifico.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Mali";src:local("Mali"),url("fonts/Mali.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Sriracha";src:local("Sriracha"),url("fonts/Sriracha.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Dancing Script";src:local("Dancing Script"),url("fonts/DancingScript.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Oswald";src:local("Oswald"),url("fonts/Oswald.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Comfortaa";src:local("Comfortaa"),url("fonts/Comfortaa.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:local("Be Vietnam Pro"),url("fonts/BeVietnamPro.ttf") format("truetype");font-display:swap}
 :root{--bg:#f4f1ea;--pn:#fff;--tx:#1d1d1b;--mu:#6b675e;--bd:#d9d4c7;--ac:#e5472f;--st:#e9e5da;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a18;--pn:#26241f;--tx:#f1ede4;--mu:#a49f93;--bd:#3b3830;--ac:#ff6a50;--st:#33302a;color-scheme:dark}}
@@ -715,7 +730,7 @@ if(document.fonts&&document.fonts.load)document.fonts.load('34px "Patrick Hand"'
 let lg0='vi';try{lg0=localStorage.getItem('cm_lang')||'vi'}catch(_){}
 setLang(lg0=='en'?'en':'vi');
 try{if(localStorage.getItem('cm_intro_off')!='1')showIntro()}catch(_){showIntro()}
-(async()=>{try{dl=await claude.use('downloads')}catch(_){dl=null}})();
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
